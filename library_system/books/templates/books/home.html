@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library System</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td{
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        a{
+            text-decoration: none;
+            padding: 5px 10px;
+            background: blue;
+            color: white;
+            border-radius: 5px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <h1>Book Library System</h1>
+
+    <form method="GET">
+
+        <input type="text" name="q" placeholder="Search by title or author">
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'add_book' %}">Add Book</a>
+
+    <br><br>
+
+    <h2>All Books</h2>
+
+    <table>
+
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Year</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for book in books %}
+
+        <tr>
+
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.publication_year }}</td>
+
+            <td>
+                {% if book.is_available %}
+                    Available
+                {% else %}
+                    Borrowed
+                {% endif %}
+            </td>
+
+            <td>
+
+                <a href="{% url 'update_book' book.id %}">Edit</a>
+
+                <a href="{% url 'delete_book' book.id %}">Delete</a>
+
+                <a href="{% url 'toggle_status' book.id %}">
+
+                    {% if book.is_available %}
+                        Borrow
+                    {% else %}
+                        Return
+                    {% endif %}
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br><br>
+
+    <h2>Available Books</h2>
+
+    <ul>
+
+        {% for book in available_books %}
+
+            <li>
+                {{ book.title }} - {{ book.author }} 
+            </li>
+
+        {% endfor %}
+
+    </ul>
+
+</body>
+</html>
